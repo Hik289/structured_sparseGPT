@@ -429,13 +429,6 @@ class SparseGPT_OPT:
             if not self.quantizer.ready():
                 self.quantizer.find_params(W, weight=True)
 
-        # -------------------------------------------------------------------------
-        # 4. Compute WaNDa importance scores
-        #    Wanda score for each weight W[i, j]:  |W[i,j]| * input_activation_norms[j]
-        #    Then sum across columns (row pruning) or sum across rows (col pruning).
-        # -------------------------------------------------------------------------
-        # Expand input_activation_norms to broadcast: shape [1, num_cols].
-        # This line effectively does  W.abs() * input_activation_norms per entry:
         inp_reshaped = self.inp1.squeeze(0)  # 从 [1, 2048, 768] 变成 [2048, 768]
         wanda_matrix = inp_reshaped @ W.T  # [2048, 768] @ [768, 768]
 
@@ -1569,13 +1562,6 @@ class SparseGPT_LlaMA:
             if not self.quantizer.ready():
                 self.quantizer.find_params(W, weight=True)
 
-        # -------------------------------------------------------------------------
-        # 4. Compute WaNDa importance scores
-        #    Wanda score for each weight W[i, j]:  |W[i,j]| * input_activation_norms[j]
-        #    Then sum across columns (row pruning) or sum across rows (col pruning).
-        # -------------------------------------------------------------------------
-        # Expand input_activation_norms to broadcast: shape [1, num_cols].
-        # This line effectively does  W.abs() * input_activation_norms per entry:
         inp_reshaped = self.inp1.squeeze(0)  # 从 [1, 2048, 768] 变成 [2048, 768]
         wanda_matrix = inp_reshaped @ W.T  # [2048, 768] @ [768, 768]
 
