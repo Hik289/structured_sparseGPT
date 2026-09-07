@@ -340,10 +340,6 @@ class SparseGPT_OPT:
         # 4b. Column pruning by Wanda Score
         # -----------------------------------------------
         if prune_cols:
-            # col_importance(j) = sum_i (|W_{i,j}| * input_activation_norms[j])
-            # Notice input_activation_norms[j] is already factored in,
-            # so effectively it's sum_i(|W[i,j]|) * input_activation_norms[j],
-            # but we can just sum across rows from wanda_matrix.
             wanda_col_importance = wanda_matrix.sum(dim=0)  # shape [num_cols]
 
             # How many columns to prune?
@@ -453,10 +449,6 @@ class SparseGPT_OPT:
         # 4b. Column pruning by Wanda Score
         # -----------------------------------------------
         if prune_cols:
-            # col_importance(j) = sum_i (|W_{i,j}| * input_activation_norms[j])
-            # Notice input_activation_norms[j] is already factored in,
-            # so effectively it's sum_i(|W[i,j]|) * input_activation_norms[j],
-            # but we can just sum across rows from wanda_matrix.
             wanda_col_importance = wanda_matrix.sum(dim=0).abs()  # shape [num_cols]
             # How many columns to prune?
             num_cols_to_prune = int(num_cols * sparsity)
@@ -1473,10 +1465,6 @@ class SparseGPT_LlaMA:
         # 4b. Column pruning by Wanda Score
         # -----------------------------------------------
         if prune_cols:
-            # col_importance(j) = sum_i (|W_{i,j}| * input_activation_norms[j])
-            # Notice input_activation_norms[j] is already factored in,
-            # so effectively it's sum_i(|W[i,j]|) * input_activation_norms[j],
-            # but we can just sum across rows from wanda_matrix.
             wanda_col_importance = wanda_matrix.sum(dim=0)  # shape [num_cols]
 
             # How many columns to prune?
@@ -1586,10 +1574,6 @@ class SparseGPT_LlaMA:
         # 4b. Column pruning by Wanda Score
         # -----------------------------------------------
         if prune_cols:
-            # col_importance(j) = sum_i (|W_{i,j}| * input_activation_norms[j])
-            # Notice input_activation_norms[j] is already factored in,
-            # so effectively it's sum_i(|W[i,j]|) * input_activation_norms[j],
-            # but we can just sum across rows from wanda_matrix.
             wanda_col_importance = wanda_matrix.sum(dim=0).abs()  # shape [num_cols]
             # How many columns to prune?
             num_cols_to_prune = int(num_cols * sparsity)
