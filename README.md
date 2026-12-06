@@ -15,26 +15,26 @@ Official implementation for the arXiv paper:
 </p>
 
 <p>
-  <a href="#overview">Overview</a> |
-  <a href="#installation">Installation</a> |
-  <a href="#quick-start">Quick Start</a> |
-  <a href="#usage">Usage</a> |
-  <a href="#citation">Citation</a>
+  <a href="#-overview"><b>Overview</b></a> &nbsp;·&nbsp;
+  <a href="#-installation"><b>Installation</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-usage"><b>Usage</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
 </p>
 
 </div>
 
-## At A Glance
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Can structured global pruning be made memory-efficient enough for large autoregressive models? |
-| Core method | StructPrune implements global structured pruning with asymptotic GPU memory scaling of O(sqrt(N)). |
-| Included artifacts | OPT and LLaMA entrypoints, calibration-dataset options, pruning arguments, saving workflows, and implementation notes. |
-| Fast validation | `python -m unittest discover -s tests -v` |
-| Paper-scale reproduction | OPT/LLaMA pruning and evaluation entry points with calibration data. |
+| :-- | :-- |
+| **Research question** | Can structured global pruning be made memory-efficient enough for large autoregressive models? |
+| **Core method** | StructPrune implements global structured pruning with asymptotic GPU memory scaling of O(sqrt(N)). |
+| **Included artifacts** | OPT and LLaMA entrypoints, calibration-dataset options, pruning arguments, saving workflows, and implementation notes. |
+| **Fast validation** | `python -m unittest discover -s tests -v` |
+| **Paper-scale reproduction** | OPT/LLaMA pruning and evaluation entry points with calibration data. |
 
-## Overview
+## 📖 Overview
 
 StructPrune studies a practical bottleneck in large language model pruning:
 global structured pruning can preserve model quality better than purely local
@@ -48,17 +48,19 @@ families. It builds on the SparseGPT/SparseLLM style one-shot calibration
 pipeline while adding structured pruning utilities, iterative correction, and
 global alternating updates for MLP blocks.
 
-## Method Overview
+## 🧩 Method Overview
 
 | Component | Role in the codebase |
-| --- | --- |
-| Calibration data | `datautils.py` samples WikiText2, PTB, or C4 segments |
-| Model entry points | `opt_main.py` and `llama_main.py` load, prune, evaluate, and optionally save models |
-| Global pruning loop | `model_utils.py` coordinates layer-wise capture, structured updates, and evaluation |
-| Structured mask utilities | `pruning_utils.py` implements structured row/column masks, iterative correction, and SparseGPT-style pruning |
-| Quantization helpers | `quant.py` provides optional low-bit quantization utilities |
+| :-- | :-- |
+| **Calibration data** | `datautils.py` samples WikiText2, PTB, or C4 segments |
+| **Model entry points** | `opt_main.py` and `llama_main.py` load, prune, evaluate, and optionally save models |
+| **Global pruning loop** | `model_utils.py` coordinates layer-wise capture, structured updates, and evaluation |
+| **Structured mask utilities** | `pruning_utils.py` implements structured row/column masks, iterative correction, and SparseGPT-style pruning |
+| **Quantization helpers** | `quant.py` provides optional low-bit quantization utilities |
 
-## Installation
+<a name="installation"></a>
+
+## 💻 Installation
 
 Create an environment and install the core dependencies:
 
@@ -83,7 +85,7 @@ python -m unittest discover -s tests -v
 python -m compileall -q .
 ```
 
-## Quick Start
+## 🚀 Quick Start
 
 Prune and evaluate a small OPT model:
 
@@ -118,12 +120,12 @@ python opt_main.py \
   --device cuda:0
 ```
 
-## Usage
+## 🧰 Usage
 
 ### Main Arguments
 
 | Argument | Description |
-| --- | --- |
+| :-- | :-- |
 | `--model` | Hugging Face model identifier or local model path |
 | `--dataset` | Calibration dataset: `wikitext2`, `ptb`, or `c4` |
 | `--nsamples` | Number of calibration samples |
@@ -163,7 +165,7 @@ python llama_main.py \
   --device cuda:0
 ```
 
-## Repository Structure
+## 📁 Repository Structure
 
 ```text
 opt_main.py        OPT pruning and evaluation entry point
@@ -177,7 +179,7 @@ run2.ipynb         Exploratory notebook
 LICENSE            Apache-2.0 license
 ```
 
-## Notes
+## 📋 Notes
 
 - The code downloads Hugging Face models and datasets as needed.
 - Large models require substantial GPU memory; reduce `--nsamples` when memory
@@ -188,18 +190,18 @@ LICENSE            Apache-2.0 license
   [Wanda](https://arxiv.org/abs/2306.11695), and
   [SparseLLM](https://arxiv.org/abs/2402.17946).
 
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 If you use this repository, please cite:
 
@@ -215,6 +217,6 @@ If you use this repository, please cite:
 }
 ```
 
-## License
+## 📜 License
 
 This project is released under the Apache License 2.0. See [LICENSE](LICENSE).
